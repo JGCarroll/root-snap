@@ -1,3 +1,4 @@
+
 name: root-framework
 base: core24
 summary: Analyzing petabytes of data, scientifically.
@@ -29,10 +30,11 @@ parts:
   root:
     plugin: cmake
     source: https://github.com/root-project/root.git
-    source-commit: 138a77b57a19c8b25be565151168db4ed6321a4f # v6.36.04
+    source-commit: f5ba8dbf03a6637944479802cd077fb2449ef81f # v6.36.14
     cmake-parameters:
       - -DCMAKE_CXX_STANDARD=20
       - -Dbuiltin_all=ON
+      - -Dbuiltin_jpeg=OFF
       - -Dbuiltin_xrootd=OFF
       - -Dxrootd=OFF
       - -Dbuiltin_davix=OFF
