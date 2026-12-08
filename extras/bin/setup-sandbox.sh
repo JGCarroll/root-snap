@@ -37,7 +37,13 @@ unset JUPYTER_PATH
 unset JUPYTER_CONFIG_DIR
 export ROOTSYS=${SNAP}/usr/local
 export MATPLOTLIBRC=${SNAP}/etc/matplotlibrc
-export XAUTHORITY=${SNAP_REAL_HOME}/.Xauthority
+
+# Preserve the host's X11 authorization file when provided.
+# Fall back to the traditional home-directory location.
+if [[ -z "${XAUTHORITY:-}" && -f "${SNAP_REAL_HOME}/.Xauthority" ]]; then
+    export XAUTHORITY="${SNAP_REAL_HOME}/.Xauthority"
+fi
+
 export LANG=C.UTF-8
 
 #################
